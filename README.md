@@ -1,5 +1,10 @@
 # HTML style template · 模板画廊
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Templates](https://img.shields.io/badge/templates-97-111827.svg)](https://github.com/chantezy/dsh-html-style-template)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f46e5.svg)](https://github.com/chantezy/dsh-html-style-template)
+[![Stars](https://img.shields.io/github/stars/chantezy/dsh-html-style-template?style=flat&label=stars)](https://github.com/chantezy/dsh-html-style-template/stargazers)
+
 给 DeepSeek Harness 左侧栏加一个模板画廊：**挑一套喜欢的网页模板，点「做同款」，自动新建一个会话并把提示词填好；补上你的主题和资料发送，由对话里的 AI 按这套模板的设计系统生成单文件 HTML。**
 
 内置 **97 套**网页模板：38 套 HTML 幻灯片 + 19 套落地页 + 40 套动效。列表按模板加入时间倒序排列，同一时间加入的按名称稳定排序。落地页来自 [Uisual Freebies](https://github.com/uisual/freebies)、[instalanding.ai](https://github.com/RayVelez27/instalanding.ai)、[Open Design](https://github.com/nexu-io/open-design) 等 MIT/Apache-2.0 项目；幻灯片来自 [beautiful-html-templates](https://github.com/zarazhangrui/beautiful-html-templates)（34 套）、[html-ppt-skill](https://github.com/lewislulu/html-ppt-skill)（3 套）与 1 套原创基线「秩序与自由」；40 套动效均为原创演示。**本仓库不包含仅限本地私用的 30 套 lanshu 原版幻灯片和 4 套真实站点抓取案例**，它们不会随仓库发布。
