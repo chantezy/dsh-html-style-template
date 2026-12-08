@@ -1,9 +1,9 @@
 # HTML style template · 模板画廊
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Templates](https://img.shields.io/badge/templates-97-111827.svg)](https://github.com/chantezy/dsh-html-style-template)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f46e5.svg)](https://github.com/chantezy/dsh-html-style-template)
-[![Stars](https://img.shields.io/github/stars/chantezy/dsh-html-style-template?style=flat&label=stars)](https://github.com/chantezy/dsh-html-style-template/stargazers)
+[![Templates](https://img.shields.io/badge/templates-97-111827.svg)](https://github.com/chantezy/html-style-template)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-plugin-4f46e5.svg)](https://github.com/chantezy/html-style-template)
+[![Stars](https://img.shields.io/github/stars/chantezy/html-style-template?style=flat&label=stars)](https://github.com/chantezy/html-style-template/stargazers)
 
 给 DeepSeek Harness 左侧栏加一个模板画廊：**挑一套喜欢的网页模板，点「做同款」，自动新建一个会话并把提示词填好；补上你的主题和资料发送，由对话里的 AI 按这套模板的设计系统生成单文件 HTML。**
 
