@@ -84,7 +84,6 @@ HTML style template/
 │   ├── 60-panel.js           # 侧栏图标与面板外壳
 │   └── 70-apply.js           # 注册 main + sidebar.panellist + 捕获对话输入框
 ├── templates-motion/        # 40 套原创动效演示（kind: motion）
-├── bookmarks/               # 浏览器书签同步状态与每周维护说明
 ├── assets/
 │   ├── thumbs/               # 97 张模板封面（640×360 webp）+ slides/ 下 384 张逐页缩略图
 │   └── screens/              # README 截图
@@ -118,15 +117,3 @@ node test/run-fill.mjs capsule uisual-flow
 # 5. 本地画廊 UI 调试（另开一个终端）
 node test/serve.mjs
 ```
-
-## 每周自动同步浏览器书签
-
-`bookmarks/state.json` 是本地同步状态（已在 `.gitignore` 中排除，不随仓库提交），记录了「界面设计」下三个书签文件夹的已收录条目：
-
-- 动效案例（id 2059）
-- 开源落地页（id 3276）
-- 幻灯片（id 2975）
-
-已创建一个每周一 10:00（Asia/Shanghai）的定时任务：读取这三个文件夹，和 `bookmarks/state.json` 对比，把新增的、可静态复用的案例补进 `templates-landing/` 或 `templates-motion/`，生成缩略图、重建 `src/05-data.js` 与 `client.js`，再更新状态文件。抓不到或有版权问题的条目会记录到 `skipped` 并跳过。
-
-手动触发时也可以直接对 Agent 说：「同步浏览器书签里的模板」。维护说明见 `bookmarks/README.md`。
