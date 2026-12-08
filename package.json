@@ -1,6 +1,6 @@
 {
   "name": "html-style-template",
-  "version": "0.18.9",
+  "version": "0.19.0",
   "private": true,
   "type": "module",
   "description": "网页模板画廊：幻灯片/落地页/动效，按加入时间倒序，含极简/杂志/复古/大胆/科技标签，点做同款填 AI 提示词生成单文件 HTML",
@@ -24,7 +24,9 @@
     "assets",
     "locale",
     "THIRD_PARTY_NOTICES.md",
-    "README.md"
+    "README.md",
+    "cordis.patch.yml",
+    "LICENSE"
   ],
   "dsh": {
     "bundle": {
