@@ -3579,6 +3579,41 @@ var TEMPLATE_SOURCES = [{"name":"beautiful-html-templates","url":"https://github
         })
       }, [baseList, queryState[0]])
 
+      var counts = React.useMemo(function () {
+        var byKind = { deck: 0, landing: 0, motion: 0 }
+        var byStyle = {}
+        for (var i = 0; i < STYLE_TAGS.length; i++) byStyle[STYLE_TAGS[i]] = 0
+        for (var j = 0; j < TEMPLATES.length; j++) {
+          var t = TEMPLATES[j]
+          var k = t.kind || 'deck'
+          if (byKind[k] != null) byKind[k]++
+          var tags = t.styles || []
+          for (var n = 0; n < tags.length; n++) {
+            if (byStyle[tags[n]] != null) byStyle[tags[n]]++
+          }
+        }
+        return { byKind: byKind, byStyle: byStyle }
+      }, [removedState[0]])
+
+      var typeOptions = React.useMemo(function () {
+        return [['deck', '幻灯片'], ['landing', '落地页'], ['motion', '动效']].filter(function (pair) {
+          return counts.byKind[pair[0]] > 0
+        })
+      }, [counts])
+
+      var visibleStyleTags = React.useMemo(function () {
+        return STYLE_TAGS.filter(function (tag) { return counts.byStyle[tag] > 0 })
+      }, [counts])
+
+      React.useEffect(function () {
+        var f = filterState[0]
+        if (f === 'all') return
+        var alive = f === 'deck' || f === 'landing' || f === 'motion'
+          ? counts.byKind[f] > 0
+          : counts.byStyle[f] > 0
+        if (!alive) filterState[1]('all')
+      }, [filterState[0], counts])
+
       var previewTemplate = previewState[0] ? templateBySlug(previewState[0]) : null
       var modalOpen = !!previewState[0]
 
@@ -3635,7 +3670,7 @@ var TEMPLATE_SOURCES = [{"name":"beautiful-html-templates","url":"https://github
           )
         ),
         h('div', { className: 'hg-filters' },
-          [['all', '全部'], ['deck', '幻灯片'], ['landing', '落地页'], ['motion', '动效']].map(function (pair) {
+          [['all', '全部']].concat(typeOptions).map(function (pair) {
             return h('button', {
               key: 'f-' + pair[0],
               type: 'button',
@@ -3643,7 +3678,7 @@ var TEMPLATE_SOURCES = [{"name":"beautiful-html-templates","url":"https://github
               onClick: function () { filterState[1](pair[0]) }
             }, pair[1])
           }),
-          STYLE_TAGS.map(function (tag) {
+          visibleStyleTags.map(function (tag) {
             return h('button', {
               key: 'f-' + tag,
               type: 'button',
