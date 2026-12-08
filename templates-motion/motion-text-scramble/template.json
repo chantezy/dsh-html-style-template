@@ -1,0 +1,32 @@
+{
+  "slug": "motion-text-scramble",
+  "name": "文字解码",
+  "tagline": "字符先随机跳动，再逐位定格成一句话。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "科技",
+    "极客"
+  ],
+  "styles": [
+    "Y2K",
+    "新粗野主义"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "Vue Bits",
+      "url": "https://vue-bits.dev/get-started/index"
+    },
+    {
+      "name": "21st.dev",
+      "url": "https://21st.dev/home"
+    }
+  ],
+  "entry": "index.html"
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "motion-depth-parallax",
+  "name": "景深视差",
+  "tagline": "指针移动时，前后景以不同速度偏移，产生纵深。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "沉浸",
+    "梦幻"
+  ],
+  "styles": [
+    "Y2K",
+    "装饰艺术"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "Inspora",
+      "url": "https://www.inspora.design/"
+    }
+  ],
+  "entry": "index.html"
+}

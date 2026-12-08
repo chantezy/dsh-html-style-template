@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分段文字</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#c6ff4a;--bg:#f2efe9;--fg:#111;}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center}
+.stage{width:100%;height:100%;display:grid;place-items:center;position:relative;padding:40px}
+.kicker{font:500 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;opacity:.55}
+
+.split{text-align:center;perspective:900px}
+.split .kicker{margin-bottom:30px}
+.split h1{margin:0;font:700 clamp(56px,9vw,120px)/0.9 'Space Grotesk',sans-serif;letter-spacing:-.06em;display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px}
+.split h1 span{display:inline-block;transform-origin:50% 100%;animation:splitIn 1.1s cubic-bezier(.2,.8,.2,1) both}
+.split p{margin-top:28px;color:#666;font-size:14px;letter-spacing:.04em}
+@keyframes splitIn{0%{opacity:0;transform:rotateX(-95deg) translateY(30px)}60%{opacity:1}100%{opacity:1;transform:none}}
+
+</style></head><body><div class="stage"><div class="split"><div class="kicker">SPLIT / TEXT</div><h1 id="word"></h1><p>click anywhere to replay the split</p></div></div><script>const word=document.getElementById('word');const target='MOTION TYPE';function run(){word.innerHTML='';[...target].forEach((c,i)=>{const s=document.createElement('span');s.innerHTML=c===' '?'&nbsp;':c;s.style.animationDelay=(i*55)+'ms';word.appendChild(s)})}run();addEventListener('click',run);</script></body></html>

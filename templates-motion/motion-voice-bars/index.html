@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>声浪条</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--fg:#f5f3ee;--muted:#8f8f99;--grid:rgba(255,255,255,.045);--accent:#8ad7ff;--accent2:#ff7ac6}
+body{background:#0b0b0d;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);pointer-events:none}
+.wrap{position:relative;z-index:2;width:min(1100px,92vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1{margin:16px 0 0;font-size:clamp(38px,5.6vw,72px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+.sub{margin:14px 0 0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.7}
+.stage{margin-top:clamp(26px,4.6vh,48px);width:min(960px,90vw);height:min(370px,43vh);position:relative;display:grid;place-items:center}
+.foot{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:var(--muted);opacity:.72;letter-spacing:.03em;z-index:2}
+:root{--accent:#7cf6d2;--accent2:#a78bfa}
+.eq{display:flex;align-items:center;justify-content:center;gap:6px;height:200px}
+.eq i{display:block;width:7px;height:100%;border-radius:7px;background:linear-gradient(180deg,var(--accent),var(--accent2));transform:scaleY(.18);transform-origin:50% 50%;animation:eq 1.2s ease-in-out infinite alternate;opacity:.9}
+@keyframes eq{from{transform:scaleY(.14)}to{transform:scaleY(1)}}
+
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="kicker">MOTION / VOICE BARS</div>
+  <h1>把声音，<br>画成一条线</h1>
+  <p class="sub">每一根柱子有不同的延迟与时长，叠在一起就有了呼吸感。适合语音、AI 与实时状态。</p>
+  <div class="stage"><div class="eq" id="eq"></div></div>
+</div>
+<div class="foot">灵感：Apple Intelligence / beUI Loader · 原创演示（MIT）</div>
+<script>(function(){var eq=document.getElementById('eq');for(var i=0;i<42;i++){var b=document.createElement('i');b.style.animationDelay=(-i*0.063)+'s';b.style.animationDuration=(0.85+Math.sin(i*1.7)*0.35+0.4)+'s';b.style.opacity=(0.45+Math.random()*0.55);eq.appendChild(b)}})();</script>
+</body>
+</html>

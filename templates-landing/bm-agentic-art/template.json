@@ -1,0 +1,38 @@
+{
+  "slug": "bm-agentic-art",
+  "name": "Agentic Art Expo",
+  "tagline": "Agent 艺术展活动站长页，展览叙事与票务 FAQ",
+  "kind": "landing",
+  "scheme": "light",
+  "mood": [
+    "现代",
+    "编辑"
+  ],
+  "occasion": [
+    "产品发布"
+  ],
+  "tone": [
+    "克制",
+    "专业"
+  ],
+  "formality": "medium",
+  "density": "high",
+  "best_for": [
+    "长页叙事",
+    "B2B 产品"
+  ],
+  "avoid_for": [],
+  "styles": [
+    "大胆"
+  ],
+  "entry": "index.html",
+  "captured": true,
+  "fromBookmark": true,
+  "addedAt": 1796719404828,
+  "source": {
+    "name": "instalanding.ai",
+    "url": "https://github.com/RayVelez27/instalanding.ai/blob/main/pages/agentic-art-expo-page/index.html",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Ray Velez"
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>解码文字</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#c6ff4a;--bg:#0b0b0d;--fg:#f4f4f2;}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center}
+.stage{width:100%;height:100%;display:grid;place-items:center;position:relative;padding:40px}
+.kicker{font:500 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;opacity:.55}
+
+.dec{text-align:center}
+.dec .kicker{color:#7ef2b0;margin-bottom:30px}
+.dec h1{margin:0;font:500 clamp(40px,6vw,78px)/1.05 'JetBrains Mono',monospace;letter-spacing:-.01em;color:#d7ffe9}
+.dec h1 span{color:#2a4d3b}
+.dec h1 span.ok{color:#d7ffe9}
+.dec .meta{margin-top:26px;font:400 12px 'JetBrains Mono',monospace;color:rgba(126,242,176,.45)}
+
+</style></head><body><div class="stage"><div class="dec"><div class="kicker">DECRYPTED SIGNAL</div><h1 id="line"></h1><div class="meta">AES-256 · HANDSHAKE COMPLETE</div></div></div><script>const line=document.getElementById('line');const target='HELLO WORLD';const chars='!<>-_\\/[]{}=+*^?#0123456789ABCDEF';
+let spans=[];const settle=target.split('');
+function build(resolved){line.innerHTML='';spans=[...target].map((c,i)=>{const s=document.createElement('span');s.dataset.space=c===' '?'1':'';s.textContent=c===' '?' ':(resolved?settle[i]:'#');if(resolved)s.classList.add('ok');line.appendChild(s);return s})}
+function scramble(){build(false);let i=0;const timer=setInterval(()=>{for(let j=0;j<spans.length;j++){if(j<i){spans[j].classList.add('ok');if(spans[j].dataset.space)spans[j].textContent=' '}else if(!spans[j].dataset.space){spans[j].textContent=chars[Math.floor(Math.random()*chars.length)]}}i+=0.6;if(i>spans.length+2){clearInterval(timer);build(true);setTimeout(scramble,1600)}},45)}
+build(true);setTimeout(scramble,900);</script></body></html>

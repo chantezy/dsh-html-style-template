@@ -1,0 +1,30 @@
+{
+  "slug": "uisual-curve",
+  "name": "Uisual Curve",
+  "tagline": "曲线装饰的柔和落地页",
+  "kind": "landing",
+  "scheme": "light",
+  "mood": "柔和、曲线、现代",
+  "occasion": [
+    "品牌官网",
+    "产品介绍"
+  ],
+  "tone": [
+    "soft",
+    "curved"
+  ],
+  "formality": "low",
+  "density": "spacious",
+  "best_for": "需要干净、快速上线的产品/作品展示页",
+  "avoid_for": "信息密度极高或多图库的页面",
+  "source": {
+    "name": "Uisual Freebies",
+    "url": "https://github.com/uisual/freebies",
+    "license": "MIT",
+    "copyright": "Copyright (c) Uisual"
+  },
+  "entry": "index.html",
+  "styles": [
+    "瑞士国际主义"
+  ]
+}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>点阵互动</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--accent:#c6ff4a;--bg:#f2efe9;--fg:#111;}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+h1{position:fixed;left:40px;top:34px;margin:0;z-index:2;font:600 19px 'Space Grotesk',sans-serif;color:#111}
+.cap{position:fixed;left:40px;bottom:32px;z-index:2;font:400 11px 'JetBrains Mono',monospace;color:rgba(0,0,0,.45);letter-spacing:.16em}
+
+</style></head><body><div class="stage"><canvas id="c"></canvas><h1>DOT FIELD</h1><div class="cap">move your cursor across the grid</div></div><script>const c=document.getElementById('c'),x=c.getContext('2d');let w,h,dpr=Math.min(devicePixelRatio||1,2);function rs(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);let mx=-999,my=-999;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});let t=0;
+function f(){t+=.05;x.clearRect(0,0,w,h);const gap=26;for(let y=gap;y<h;y+=gap)for(let i=gap;i<w;i+=gap){const d=Math.hypot(i-mx,y-my);const p=Math.max(0,1-d/170);const s=2+p*3.6+Math.sin(t+i*.02+y*.02)*.4;x.fillStyle=`rgba(20,20,20,${.3+p*.65})`;x.beginPath();x.arc(i,y,s,0,7);x.fill()}requestAnimationFrame(f)}f();</script></body></html>

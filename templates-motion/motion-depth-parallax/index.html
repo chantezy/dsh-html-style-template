@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>景深视差</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--fg:#f5f3ee;--muted:#8f8f99;--grid:rgba(255,255,255,.045);--accent:#8ad7ff;--accent2:#ff7ac6}
+body{background:#0b0b0d;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);pointer-events:none}
+.wrap{position:relative;z-index:2;width:min(1100px,92vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1{margin:16px 0 0;font-size:clamp(38px,5.6vw,72px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+.sub{margin:14px 0 0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.7}
+.stage{margin-top:clamp(26px,4.6vh,48px);width:min(960px,90vw);height:min(370px,43vh);position:relative;display:grid;place-items:center}
+.foot{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:var(--muted);opacity:.72;letter-spacing:.03em;z-index:2}
+:root{--accent:#c4b5fd;--accent2:#f0abfc}
+.depth{position:relative;width:100%;height:100%;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 70% 30%,#241a3d,#0b0812 65%);border:1px solid rgba(255,255,255,.08)}
+.layer{position:absolute;border-radius:50%;filter:blur(2px);transition:transform .18s ease-out}
+.l1{width:230px;height:230px;left:12%;top:18%;background:radial-gradient(circle at 40% 35%,#f0abfc,transparent 66%);opacity:.5;filter:blur(4px)}
+.l2{width:150px;height:150px;right:18%;top:48%;background:radial-gradient(circle at 50% 50%,#818cf8,transparent 64%);opacity:.55}
+.l3{width:90px;height:90px;left:42%;bottom:16%;background:radial-gradient(circle at 50% 50%,#5eead4,transparent 62%);opacity:.6}
+.depth-text{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(54px,9vw,108px);font-weight:900;letter-spacing:.08em;color:rgba(255,255,255,.92);text-shadow:0 0 60px rgba(196,181,253,.35)}
+
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="kicker">MOTION / DEPTH PARALLAX</div>
+  <h1>一点点视差，<br>就是空间</h1>
+  <p class="sub">给不同图层不同的位移系数。距离感来自速度差，而不是 3D 模型。</p>
+  <div class="stage"><div class="depth" id="depth"><div class="layer l1"></div><div class="layer l2"></div><div class="layer l3"></div><div class="depth-text">DEPTH</div></div></div>
+</div>
+<div class="foot">灵感：Inspora / Sakuga VFX · 原创演示（MIT）</div>
+<script>(function(){var d=document.getElementById('depth');var ls=[].slice.call(d.querySelectorAll('.layer'));var ks=[22,42,64];d.addEventListener('mousemove',function(e){var r=d.getBoundingClientRect();var nx=(e.clientX-r.left)/r.width-0.5,ny=(e.clientY-r.top)/r.height-0.5;ls.forEach(function(l,i){l.style.transform='translate('+(nx*ks[i])+'px,'+(ny*ks[i])+'px)'})});d.addEventListener('mouseleave',function(){ls.forEach(function(l){l.style.transform='translate(0,0)'})})})();</script>
+</body>
+</html>

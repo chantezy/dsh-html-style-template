@@ -1,0 +1,32 @@
+{
+  "slug": "motion-voice-bars",
+  "name": "声浪条",
+  "tagline": "一排细细的频谱条，错峰起伏，像在听一段声音。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "科技",
+    "沉浸"
+  ],
+  "styles": [
+    "Y2K",
+    "构成主义"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "Apple Intelligence Glow",
+      "url": "https://github.com/jacobamobin/AppleIntelligenceGlowEffect"
+    },
+    {
+      "name": "beUI Loader",
+      "url": "https://beui.dev/components/motion/loader"
+    }
+  ],
+  "entry": "index.html"
+}

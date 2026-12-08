@@ -1,0 +1,32 @@
+{
+  "slug": "motion-aurora",
+  "name": "极光背景",
+  "tagline": "多层径向渐变缓慢漂移，叠出一片会呼吸的极光。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "梦幻",
+    "冷静"
+  ],
+  "styles": [
+    "Y2K",
+    "装饰艺术"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "React Bits",
+      "url": "https://reactbits.dev/"
+    },
+    {
+      "name": "21st.dev",
+      "url": "https://21st.dev/home"
+    }
+  ],
+  "entry": "index.html"
+}

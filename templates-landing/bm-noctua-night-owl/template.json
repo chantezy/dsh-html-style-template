@@ -1,0 +1,34 @@
+{
+  "slug": "bm-noctua-night-owl",
+  "name": "Noctua 黑白月相",
+  "tagline": "纯黑白超大标题，月亮随主题变月相的四分屏开场",
+  "kind": "landing",
+  "scheme": "light",
+  "mood": [
+    "编辑感"
+  ],
+  "occasion": [
+    "产品发布",
+    "品牌介绍"
+  ],
+  "tone": [
+    "克制"
+  ],
+  "formality": "medium",
+  "density": "medium",
+  "styles": [
+    "构成主义",
+    "新粗野主义"
+  ],
+  "best_for": "参考该案例的版式与信息层级做同款",
+  "avoid_for": "",
+  "source": {
+    "name": "instalanding.ai",
+    "url": "https://github.com/RayVelez27/instalanding.ai/blob/main/pages/noctua-ai-night-owl-page/index.html",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Ray Velez"
+  },
+  "entry": "index.html",
+  "captured": false,
+  "fromBookmark": true
+}

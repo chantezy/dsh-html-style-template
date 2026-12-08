@@ -1,0 +1,30 @@
+{
+  "slug": "uisual-space",
+  "name": "Uisual Space",
+  "tagline": "留白优先的作品集落地页",
+  "kind": "landing",
+  "scheme": "light",
+  "mood": "留白、呼吸感、优雅",
+  "occasion": [
+    "作品集",
+    "工作室官网"
+  ],
+  "tone": [
+    "airy",
+    "elegant"
+  ],
+  "formality": "low",
+  "density": "spacious",
+  "best_for": "需要干净、快速上线的产品/作品展示页",
+  "avoid_for": "信息密度极高或多图库的页面",
+  "source": {
+    "name": "Uisual Freebies",
+    "url": "https://github.com/uisual/freebies",
+    "license": "MIT",
+    "copyright": "Copyright (c) Uisual"
+  },
+  "entry": "index.html",
+  "styles": [
+    "瑞士国际主义"
+  ]
+}

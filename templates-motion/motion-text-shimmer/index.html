@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>流光文字</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--fg:#f5f3ee;--muted:#8f8f99;--grid:rgba(255,255,255,.045);--accent:#8ad7ff;--accent2:#ff7ac6}
+body{background:#0b0b0d;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);pointer-events:none}
+.wrap{position:relative;z-index:2;width:min(1100px,92vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1{margin:16px 0 0;font-size:clamp(38px,5.6vw,72px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+.sub{margin:14px 0 0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.7}
+.stage{margin-top:clamp(26px,4.6vh,48px);width:min(960px,90vw);height:min(370px,43vh);position:relative;display:grid;place-items:center}
+.foot{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:var(--muted);opacity:.72;letter-spacing:.03em;z-index:2}
+.shimmer{font-size:clamp(46px,7.4vw,88px);font-weight:900;line-height:1.02;letter-spacing:-.03em;background:linear-gradient(110deg,#f4f2ec 12%,#ffd27a 30%,#ff7ac6 44%,#8ad7ff 58%,#f4f2ec 76%);background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 3.1s linear infinite}
+@keyframes sh{to{background-position:-230% 0}}
+
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="kicker">MOTION / TEXT SHIMMER</div>
+  <h1>让好句子，<br>自带高光</h1>
+  <p class="sub">文字本身就是画面。用 background-clip 把渐变流动起来，比加十个装饰都有效。</p>
+  <div class="stage"><div class="shimmer">让好句子，<br>自带高光</div></div>
+</div>
+<div class="foot">灵感：CodeMyUI / 21st.dev · 原创演示（MIT）</div>
+<script></script>
+</body>
+</html>

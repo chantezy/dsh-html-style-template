@@ -1,0 +1,32 @@
+{
+  "slug": "motion-tilt-cards",
+  "name": "倾斜卡片",
+  "tagline": "鼠标划过时卡片跟着倾斜，高光跟着视角移动。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "精致",
+    "活泼"
+  ],
+  "styles": [
+    "中世纪现代",
+    "孟菲斯"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "60fps.design",
+      "url": "https://60fps.design/"
+    },
+    {
+      "name": "Awwwards",
+      "url": "https://www.awwwards.com/"
+    }
+  ],
+  "entry": "index.html"
+}

@@ -1,0 +1,37 @@
+{
+  "slug": "motion-magnet-lines",
+  "kind": "motion",
+  "entry": "index.html",
+  "name": "磁力线条",
+  "tagline": "线条随光标方向偏转，形成磁力场。",
+  "scheme": "dark",
+  "mood": [
+    "motion",
+    "effect",
+    "interactive"
+  ],
+  "occasion": [
+    "hero background",
+    "section divider",
+    "interaction demo"
+  ],
+  "tone": [
+    "modern"
+  ],
+  "formality": "low",
+  "density": "medium",
+  "best_for": "首屏氛围、背景与交互演示",
+  "avoid_for": "大段正文",
+  "styles": [
+    "工业",
+    "科技"
+  ],
+  "inspiredBy": "https://reactbits.dev/ + https://vue-bits.dev/ (Backgrounds / Animations / Components)",
+  "source": {
+    "name": "HTML style template",
+    "url": "",
+    "license": "MIT",
+    "copyright": "原创实现（MIT）"
+  },
+  "addedAt": "2026-12-08T05:56:59.746630+00:00"
+}

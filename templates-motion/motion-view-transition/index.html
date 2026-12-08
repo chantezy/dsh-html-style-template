@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>视图过渡</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--fg:#f5f3ee;--muted:#8f8f99;--grid:rgba(255,255,255,.045);--accent:#8ad7ff;--accent2:#ff7ac6}
+body{background:#0b0b0d;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);pointer-events:none}
+.wrap{position:relative;z-index:2;width:min(1100px,92vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1{margin:16px 0 0;font-size:clamp(38px,5.6vw,72px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+.sub{margin:14px 0 0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.7}
+.stage{margin-top:clamp(26px,4.6vh,48px);width:min(960px,90vw);height:min(370px,43vh);position:relative;display:grid;place-items:center}
+.foot{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:var(--muted);opacity:.72;letter-spacing:.03em;z-index:2}
+body{background:#f4f1ea;color:#191813;--fg:#191813;--muted:#6f6b62;--grid:rgba(0,0,0,.05)}
+.vt{display:flex;gap:18px;align-items:center;height:100%}
+.vt-card{width:180px;height:212px;border-radius:18px;padding:18px;text-align:left;color:#fff;cursor:pointer;position:relative;overflow:hidden;transition:width .5s cubic-bezier(.2,.8,.2,1),height .5s cubic-bezier(.2,.8,.2,1),border-radius .5s;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+.vt-card:nth-child(1){background:linear-gradient(155deg,#ff8b5e,#c2410c)}
+.vt-card:nth-child(2){background:linear-gradient(155deg,#7c8cff,#4338ca)}
+.vt-card:nth-child(3){background:linear-gradient(155deg,#43c59e,#0f766e)}
+.vt-card.on{width:min(430px,44vw);height:280px;border-radius:24px}
+.vt-card span{font-size:11px;letter-spacing:.2em;opacity:.72}
+.vt-card h3{margin:8px 0 0;font-size:26px;line-height:1.1}
+.vt-card p{margin:12px 0 0;font-size:12px;line-height:1.6;opacity:.82;max-width:210px}
+
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="kicker">MOTION / VIEW TRANSITION</div>
+  <h1>同一张卡片，<br>换个尺寸</h1>
+  <p class="sub">用 View Transitions 让两个状态共享同一个元素。位置、尺寸、圆角都会自动补间。</p>
+  <div class="stage"><div class="vt"><article class="vt-card on"><span>01</span><h3>Brand<br>System</h3><p>从品牌到界面，一套能长大的设计语言。</p></article><article class="vt-card"><span>02</span><h3>Motion</h3><p>动效不是装饰，是状态之间的桥。</p></article><article class="vt-card"><span>03</span><h3>Type</h3><p>把字号、行高和留白当成节奏。</p></article></div></div>
+</div>
+<div class="foot">灵感：Transitions.dev · 原创演示（MIT）</div>
+<script>(function(){var cards=[].slice.call(document.querySelectorAll('.vt-card'));cards.forEach(function(c,i){c.style.viewTransitionName='card-'+i;c.addEventListener('click',function(){var run=function(){cards.forEach(function(o){o.classList.toggle('on',o===c)})};if(document.startViewTransition){document.startViewTransition(run)}else{run()}})})})();</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "slug": "motion-falling-text",
+  "kind": "motion",
+  "entry": "index.html",
+  "name": "坠落文字",
+  "tagline": "字母从高处掉落、弹跳归位，再循环。",
+  "scheme": "dark",
+  "mood": [
+    "motion",
+    "typography",
+    "interactive"
+  ],
+  "occasion": [
+    "hero section",
+    "title animation",
+    "landing intro"
+  ],
+  "tone": [
+    "modern",
+    "playful"
+  ],
+  "formality": "low",
+  "density": "low",
+  "best_for": "标题动效与视觉演示",
+  "avoid_for": "长文正文",
+  "styles": [
+    "新粗野主义",
+    "构成主义"
+  ],
+  "inspiredBy": "https://reactbits.dev/text-animations/tech-text + https://vue-bits.dev/text-animations/tech-text",
+  "source": {
+    "name": "HTML style template",
+    "url": "",
+    "license": "MIT",
+    "copyright": "原创实现（MIT）"
+  },
+  "addedAt": "2026-12-08T05:51:50.214761+00:00"
+}

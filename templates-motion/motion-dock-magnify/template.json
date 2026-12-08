@@ -1,0 +1,28 @@
+{
+  "slug": "motion-dock-magnify",
+  "name": "磁吸 Dock",
+  "tagline": "图标随指针靠近轻轻放大，离开后回弹，像 macOS Dock。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "轻快",
+    "精致"
+  ],
+  "styles": [
+    "Y2K",
+    "孟菲斯"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "Craft - rauno.me",
+      "url": "https://rauno.me/craft"
+    }
+  ],
+  "entry": "index.html"
+}

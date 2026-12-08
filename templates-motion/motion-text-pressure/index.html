@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文字压强</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#c6ff4a;--bg:#f2efe9;--fg:#111;}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center}
+.stage{width:100%;height:100%;display:grid;place-items:center;position:relative;padding:40px}
+.kicker{font:500 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;opacity:.55}
+
+.press{text-align:center}
+.press .kicker{margin-bottom:26px}
+.press h1{margin:0;font:700 clamp(52px,8vw,106px)/1 'Space Grotesk',sans-serif;letter-spacing:-.05em;display:flex;justify-content:center;gap:2px}
+.press h1 span{display:inline-block;transition:transform .16s ease,font-weight .16s ease,color .16s;transform-origin:50% 80%}
+.press .hint{margin-top:30px;color:#888;font:400 12px 'JetBrains Mono',monospace}
+
+</style></head><body><div class="stage"><div class="press"><div class="kicker">TEXT PRESSURE</div><h1 id="word"></h1><div class="hint">run your cursor over the letters</div></div></div><script>const word=document.getElementById('word');const t='PRESSURE';word.innerHTML=[...t].map(c=>`<span>${c}</span>`).join('');const spans=[...word.children];let mx=-999,my=-999;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+function tick(tm){spans.forEach(s=>{const r=s.getBoundingClientRect();const d=Math.hypot(mx-(r.left+r.width/2),my-(r.top+r.height/2));const p=Math.max(0,1-d/160);s.style.transform=`scale(${1+p*.32}) translateY(${-p*8}px)`;s.style.fontWeight=400+Math.round(p*500)});
+if(mx<-500){const base=Math.sin(tm/500)*0.5+0.5;spans.forEach((s,i)=>{const p=Math.max(0,1-Math.abs(((i/(spans.length-1))-base))*2.2);s.style.transform=`scale(${1+p*.28})`;s.style.fontWeight=400+Math.round(p*420)})}requestAnimationFrame(tick)}requestAnimationFrame(tick);</script></body></html>

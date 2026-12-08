@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>倾斜卡片</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--fg:#f5f3ee;--muted:#8f8f99;--grid:rgba(255,255,255,.045);--accent:#8ad7ff;--accent2:#ff7ac6}
+body{background:#0b0b0d;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);pointer-events:none}
+.wrap{position:relative;z-index:2;width:min(1100px,92vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1{margin:16px 0 0;font-size:clamp(38px,5.6vw,72px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+.sub{margin:14px 0 0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.7}
+.stage{margin-top:clamp(26px,4.6vh,48px);width:min(960px,90vw);height:min(370px,43vh);position:relative;display:grid;place-items:center}
+.foot{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:var(--muted);opacity:.72;letter-spacing:.03em;z-index:2}
+body{background:#ece9f4;color:#1b1830;--fg:#1b1830;--muted:#6b6780;--grid:rgba(0,0,0,.045)}
+.tilts{display:flex;gap:26px;align-items:center;justify-content:center;perspective:1000px}
+.tilt{width:210px;height:260px;border-radius:20px;padding:20px;text-align:left;color:#fff;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .12s ease-out;box-shadow:0 24px 50px rgba(43,31,74,.24)}
+.tilt:nth-child(1){background:linear-gradient(150deg,#8b7cf6,#5b21b6)}
+.tilt:nth-child(2){background:linear-gradient(150deg,#f472b6,#be185d)}
+.tilt:nth-child(3){background:linear-gradient(150deg,#38bdf8,#0369a1)}
+.tilt span{font-size:11px;letter-spacing:.22em;opacity:.7}
+.tilt h3{margin:10px 0 0;font-size:26px;line-height:1.12}
+.tilt p{margin:12px 0 0;font-size:12px;line-height:1.6;opacity:.82}
+.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.35),transparent 42%);opacity:0;transition:opacity .2s}
+.tilts:hover .tilt::after{opacity:1}
+
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="kicker">MOTION / TILT CARDS</div>
+  <h1>平面卡片，<br>也能有体积</h1>
+  <p class="sub">用 rotateX / rotateY 做假 3D，再叠一层随视角移动的高光。轻，但很有效。</p>
+  <div class="stage"><div class="tilts" id="tilts"><div class="tilt"><span>01</span><h3>Depth<br>on hover</h3><p>视角跟着指针走，卡片就有了厚度。</p></div><div class="tilt"><span>02</span><h3>Light<br>follows</h3><p>高光落在指针位置，材质立刻变得可信。</p></div><div class="tilt"><span>03</span><h3>Small<br>physics</h3><p>倾斜控制在 10° 内，克制比夸张更难。</p></div></div></div>
+</div>
+<div class="foot">灵感：60fps.design / Awwwards · 原创演示（MIT）</div>
+<script>(function(){var cards=[].slice.call(document.querySelectorAll('.tilt'));var wrap=document.getElementById('tilts');wrap.addEventListener('mousemove',function(e){var r=wrap.getBoundingClientRect();var nx=(e.clientX-r.left)/r.width-0.5;var ny=(e.clientY-r.top)/r.height-0.5;cards.forEach(function(c,i){var k=1+i*0.12;c.style.transform='rotateY('+(nx*16*k)+'deg) rotateX('+(-ny*14*k)+'deg) translateZ('+(8+i*6)+'px)';c.style.setProperty('--mx',(50+nx*70)+'%');c.style.setProperty('--my',(50+ny*70)+'%')})});wrap.addEventListener('mouseleave',function(){cards.forEach(function(c){c.style.transform='rotateY(-8deg) rotateX(4deg)'})})})();</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+{
+  "slug": "hp-product-launch",
+  "name": "Launch Keynote",
+  "tagline": "苹果式产品发布：大标题、居中构图、深浅对比。",
+  "mood": [
+    "bold",
+    "cinematic",
+    "clean"
+  ],
+  "occasion": [
+    "product launch",
+    "keynote",
+    "brand reveal"
+  ],
+  "tone": [],
+  "formality": "medium",
+  "density": "low",
+  "scheme": "light",
+  "best_for": "新品发布、品牌揭幕",
+  "avoid_for": "数据密集型报告",
+  "slide_count": 9,
+  "navigation": "inline runtime.js（方向键 / 空格翻页）",
+  "palette": {
+    "c1": "#ffffff",
+    "c2": "#f5f5f7",
+    "c3": "#f2f2f6",
+    "c4": "#0a0a12",
+    "c5": "#3a3a44",
+    "c6": "#4a4a58",
+    "c7": "#8a8a96",
+    "c8": "#ff5a36"
+  },
+  "typography": {
+    "display": "Inter",
+    "body": "Playfair Display"
+  },
+  "styles": [
+    "瑞士国际主义",
+    "新粗野主义"
+  ],
+  "source": {
+    "name": "html-ppt-skill",
+    "url": "https://github.com/lewislulu/html-ppt-skill",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 lewis <sudolewis@gmail.com>"
+  },
+  "addedAt": "2026-12-08T05:38:11.343276+00:00"
+}

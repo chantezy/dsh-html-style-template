@@ -1,0 +1,32 @@
+{
+  "slug": "motion-3d-waves",
+  "name": "3D 波纹",
+  "tagline": "一片透视点阵随正弦波起伏，像数字水面。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "科技",
+    "沉浸"
+  ],
+  "styles": [
+    "Y2K",
+    "构成主义"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "3D Chladni",
+      "url": "https://nolangz.github.io/3D-Chladni/"
+    },
+    {
+      "name": "scrolltide shaders",
+      "url": "https://scrolltide.co/shaders"
+    }
+  ],
+  "entry": "index.html"
+}

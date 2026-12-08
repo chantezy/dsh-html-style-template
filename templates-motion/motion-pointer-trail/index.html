@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pointer Trail — 指针拖尾</title>
+<style>
+html,body{margin:0;height:100%}
+body{background:#07070b;color:#f2f2ee;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC",sans-serif;overflow:hidden}
+.head{position:fixed;left:6vw;top:8vh;z-index:2}
+h1{font-size:clamp(38px,7vw,92px);line-height:.92;letter-spacing:-.05em;margin:0;font-weight:650}
+p{color:#8b8b9a;max-width:440px;line-height:1.7;font-size:14px}
+.dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;z-index:1}
+</style></head><body>
+<div class="head"><p>MOTION / POINTER</p><h1>跟随<br>你的手</h1><p>30 个 DOM 点做缓动拖尾，mix-blend-mode: difference 自动反色。移动鼠标试试。</p></div>
+<script>
+const N=30, dots=[]; let mx=innerWidth*0.62,my=innerHeight*0.52; let lastMove=0;
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='dot';const s=1-i/N*0.75;d.style.width=d.style.height=(10*s)+'px';document.body.appendChild(d);dots.push({el:d,x:mx-i*9,y:my+i*5})}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;lastMove=performance.now()},{passive:true});
+// 无人操作时自动走一条 Lissajous 轨迹，方便预览/截图看到拖尾
+setInterval(()=>{if(performance.now()-lastMove>900){const t=performance.now()/1000;mx=innerWidth*(0.5+0.26*Math.sin(t*0.7));my=innerHeight*(0.5+0.24*Math.sin(t*1.1+1.2))}},30);
+let px=mx,py=my;
+function loop(){px+=(mx-px)*0.32;py+=(my-py)*0.32;let tx=px,ty=py;dots.forEach((o,i)=>{o.x+=(tx-o.x)*0.35;o.y+=(ty-o.y)*0.35;o.el.style.transform=`translate(${o.x}px,${o.y}px)`;tx=o.x;ty=o.y});requestAnimationFrame(loop)}loop();
+</script></body></html>

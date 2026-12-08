@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>点击火花</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--accent:#c6ff4a;--bg:#08080c;--fg:#f4f4f2;}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+h1{position:absolute;top:34px;left:40px;margin:0;font:500 19px 'Space Grotesk',sans-serif;color:#fff}
+.cap{position:absolute;bottom:32px;left:40px;font:400 11px 'JetBrains Mono',monospace;color:rgba(255,255,255,.42);letter-spacing:.16em}
+
+</style></head><body><div class="stage"><canvas id="c"></canvas><h1>CLICK SPARK</h1><div class="cap">click anywhere</div></div><script>const c=document.getElementById('c'),x=c.getContext('2d');let w,h,dpr=Math.min(devicePixelRatio||1,2);function rs(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);let parts=[];
+function burst(px,py){for(let i=0;i<44;i++){const a=Math.random()*7,s=Math.random()*11+3;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,c:['#ffe66d','#ff6b6b','#4dd4ff','#c77dff'][i%4]})}}
+function f(){x.fillStyle='rgba(8,8,12,.18)';x.fillRect(0,0,w,h);if(Math.random()>.6){parts.push({x:w*(.2+Math.random()*.6),y:h*(.25+Math.random()*.5),vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,life:1,c:['#ffe66d','#ff6b6b','#4dd4ff','#c77dff'][Math.floor(Math.random()*4)]})}for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.vy*=.96;p.life-=.008;if(p.life>0){x.globalAlpha=p.life;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,4.5*p.life+1.2,0,7);x.fill()}}x.globalAlpha=1;parts=parts.filter(p=>p.life>0);requestAnimationFrame(f)}addEventListener('click',e=>burst(e.clientX,e.clientY));setTimeout(()=>burst(w/2,h/2),300);setInterval(()=>burst(w*(.22+Math.random()*.56),h*(.28+Math.random()*.44)),800);f();</script></body></html>

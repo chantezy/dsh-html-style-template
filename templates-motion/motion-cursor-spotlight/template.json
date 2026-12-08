@@ -1,0 +1,28 @@
+{
+  "slug": "motion-cursor-spotlight",
+  "name": "光标聚光",
+  "tagline": "一束光跟着指针移动，暗场里的内容被一点点照亮。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "神秘",
+    "沉浸"
+  ],
+  "styles": [
+    "Y2K",
+    "装饰艺术"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "鼠标指针特效教程",
+      "url": "https://juejin.cn/post/6932770913259634701"
+    }
+  ],
+  "entry": "index.html"
+}

@@ -1,0 +1,38 @@
+{
+  "slug": "bm-ostler",
+  "name": "Ostler 酒店 AI 礼宾",
+  "tagline": "模块拆解、对话场景与按房间定价的 B2B SaaS 长页",
+  "kind": "landing",
+  "scheme": "light",
+  "mood": [
+    "现代",
+    "编辑"
+  ],
+  "occasion": [
+    "产品发布"
+  ],
+  "tone": [
+    "克制",
+    "专业"
+  ],
+  "formality": "medium",
+  "density": "high",
+  "best_for": [
+    "长页叙事",
+    "B2B 产品"
+  ],
+  "avoid_for": [],
+  "styles": [
+    "科技"
+  ],
+  "entry": "index.html",
+  "captured": true,
+  "fromBookmark": true,
+  "addedAt": 1796719404828,
+  "source": {
+    "name": "instalanding.ai",
+    "url": "https://github.com/RayVelez27/instalanding.ai/blob/main/pages/ostler-ai-hotel-concierge-page/index.html",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 Ray Velez"
+  }
+}

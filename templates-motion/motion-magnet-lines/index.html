@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>磁力线条</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--accent:#c6ff4a;--bg:#08080c;--fg:#f4f4f2;}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+h1{position:fixed;left:40px;top:34px;margin:0;z-index:2;font:500 19px 'Space Grotesk',sans-serif;color:#fff}
+.cap{position:fixed;left:40px;bottom:32px;z-index:2;font:400 11px 'JetBrains Mono',monospace;color:rgba(255,255,255,.42);letter-spacing:.16em}
+
+</style></head><body><div class="stage"><canvas id="c"></canvas><h1>MAGNET LINES</h1><div class="cap">cursor bends the field</div></div><script>const c=document.getElementById('c'),x=c.getContext('2d');let w,h,dpr=Math.min(devicePixelRatio||1,2);function rs(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);let mx=-999,my=-999;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+function f(){x.clearRect(0,0,w,h);if(mx>-500){const g=x.createRadialGradient(mx,my,0,mx,my,320);g.addColorStop(0,'rgba(80,160,255,.16)');g.addColorStop(1,'rgba(80,160,255,0)');x.fillStyle=g;x.fillRect(0,0,w,h)}
+const gap=28;for(let y=gap;y<h;y+=gap)for(let i=gap;i<w;i+=gap){const dx=mx-i,dy=my-y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx),p=Math.max(0,1-d/300);x.save();x.translate(i,y);x.rotate(a*p);const len=20+p*18;x.strokeStyle=`rgba(170,220,255,${.45+p*.5})`;x.lineWidth=2;x.beginPath();x.moveTo(-len/2,0);x.lineTo(len/2,0);x.stroke();x.fillStyle=`rgba(190,230,255,${.35+p*.5})`;x.beginPath();x.arc(0,0,1.2,0,7);x.fill();x.restore()}requestAnimationFrame(f)}f();</script></body></html>

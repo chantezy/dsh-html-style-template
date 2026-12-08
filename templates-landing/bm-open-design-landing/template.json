@@ -1,0 +1,34 @@
+{
+  "slug": "bm-open-design-landing",
+  "name": "Open Design 落地页",
+  "tagline": "米白纸面配珊瑚橙，古典雕塑与几何色块拼贴的首屏",
+  "kind": "landing",
+  "scheme": "light",
+  "mood": [
+    "编辑感"
+  ],
+  "occasion": [
+    "产品发布",
+    "品牌介绍"
+  ],
+  "tone": [
+    "克制"
+  ],
+  "formality": "medium",
+  "density": "medium",
+  "styles": [
+    "新浪潮",
+    "达达"
+  ],
+  "best_for": "参考该案例的版式与信息层级做同款",
+  "avoid_for": "",
+  "source": {
+    "name": "Open Design design-templates",
+    "url": "https://github.com/nexu-io/open-design/blob/main/design-templates/open-design-landing/example.html",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2026 nexu-io"
+  },
+  "entry": "index.html",
+  "captured": false,
+  "fromBookmark": true
+}

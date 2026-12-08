@@ -1,0 +1,32 @@
+{
+  "slug": "motion-dots-loader",
+  "name": "点阵加载",
+  "tagline": "五个点依次弹起，简单但足够让人愿意多等一秒。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "轻松",
+    "干净"
+  ],
+  "styles": [
+    "瑞士国际主义",
+    "孟菲斯"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "CSS Loaders",
+      "url": "https://css-loaders.com/"
+    },
+    {
+      "name": "beUI Loader",
+      "url": "https://beui.dev/components/motion/loader"
+    }
+  ],
+  "entry": "index.html"
+}

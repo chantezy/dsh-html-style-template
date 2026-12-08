@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>裁切显现</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--fg:#f5f3ee;--muted:#8f8f99;--grid:rgba(255,255,255,.045);--accent:#8ad7ff;--accent2:#ff7ac6}
+body{background:#0b0b0d;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 38%,#000 18%,transparent 72%);pointer-events:none}
+.wrap{position:relative;z-index:2;width:min(1100px,92vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1{margin:16px 0 0;font-size:clamp(38px,5.6vw,72px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+.sub{margin:14px 0 0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.7}
+.stage{margin-top:clamp(26px,4.6vh,48px);width:min(960px,90vw);height:min(370px,43vh);position:relative;display:grid;place-items:center}
+.foot{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:var(--muted);opacity:.72;letter-spacing:.03em;z-index:2}
+body{background:#efe8da;color:#1b1913;--fg:#1b1913;--muted:#6d675a;--grid:rgba(0,0,0,.04)}
+.clip{display:flex;flex-direction:column;gap:4px;text-align:left}
+.clip span{display:block;font-size:clamp(40px,6vw,72px);line-height:1.06;font-weight:800;letter-spacing:-.03em;clip-path:inset(0 100% 0 0);animation:reveal 3.6s cubic-bezier(.7,0,.2,1) infinite}
+.clip span:nth-child(2){animation-delay:.22s;color:#b45309}
+.clip span:nth-child(3){animation-delay:.44s}
+@keyframes reveal{0%{clip-path:inset(0 100% 0 0)}38%,80%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 100%)}}
+
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="kicker">MOTION / CLIP REVEAL</div>
+  <h1>一行一行，<br>把话说完</h1>
+  <p class="sub">clip-path 是最被低估的动效工具。它比淡入更有方向，也更有编辑感。</p>
+  <div class="stage"><div class="clip"><span>每个细节</span><span>都值得被看见</span><span>包括停顿</span></div></div>
+</div>
+<div class="foot">灵感：Animation Vocabulary / Codrops · 原创演示（MIT）</div>
+<script></script>
+</body>
+</html>

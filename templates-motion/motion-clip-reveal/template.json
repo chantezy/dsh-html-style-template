@@ -1,0 +1,32 @@
+{
+  "slug": "motion-clip-reveal",
+  "name": "裁切显现",
+  "tagline": "文字像被刀片一段段裁开，逐行露出。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "编辑",
+    "优雅"
+  ],
+  "styles": [
+    "新浪潮",
+    "装饰艺术"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "Animation Vocabulary",
+      "url": "https://vocabulary.vikingz.me/"
+    },
+    {
+      "name": "Codrops",
+      "url": "https://tympanus.net/codrops/"
+    }
+  ],
+  "entry": "index.html"
+}

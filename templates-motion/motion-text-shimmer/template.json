@@ -1,0 +1,32 @@
+{
+  "slug": "motion-text-shimmer",
+  "name": "流光文字",
+  "tagline": "一道光从字面上扫过，渐变文字自己会「呼吸」。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "张扬",
+    "精致"
+  ],
+  "styles": [
+    "新浪潮",
+    "Y2K"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "CodeMyUI",
+      "url": "https://codemyui.com/"
+    },
+    {
+      "name": "21st.dev",
+      "url": "https://21st.dev/home"
+    }
+  ],
+  "entry": "index.html"
+}

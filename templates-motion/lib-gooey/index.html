@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>粘性果冻 · 原创动效演示</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--fg:#f3f1ec;--muted:#8e8e98;--line:rgba(255,255,255,.09)}
+body{background:#08080b;color:var(--fg);font-family:"Space Grotesk","Inter","PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;overflow:hidden}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 42%,#000 12%,transparent 74%);pointer-events:none}
+.wrap{position:relative;z-index:2;width:min(1120px,94vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1{margin:14px 0 0;font-size:clamp(36px,5.2vw,66px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.sub{margin:12px 0 0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.7}
+.stage{margin-top:clamp(26px,4.6vh,46px);width:min(980px,92vw);height:min(360px,42vh);position:relative;display:grid;place-items:center}
+.foot{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:#64646d;letter-spacing:.04em}
+.gooey{position:relative;width:min(720px,80%);height:280px;filter:url(#goo)}
+.blob{position:absolute;border-radius:50%;background:linear-gradient(140deg,#ffb36b,#ff6a88 55%,#c86bff);box-shadow:0 0 40px rgba(255,120,160,.35)}
+.g1{width:120px;height:120px;left:14%;top:24%;animation:drift1 7s ease-in-out infinite}
+.g2{width:80px;height:80px;left:34%;top:48%;animation:drift2 6s ease-in-out infinite}
+.g3{width:150px;height:150px;right:18%;top:16%;animation:drift3 8s ease-in-out infinite;background:linear-gradient(140deg,#7ef0ff,#6b5cff 60%,#c86bff)}
+.g4{width:64px;height:64px;right:30%;top:56%;animation:drift4 5.5s ease-in-out infinite;background:linear-gradient(140deg,#ffd06b,#ff8fb8)}
+.g5{width:46px;height:46px;left:46%;top:18%;animation:drift5 5s ease-in-out infinite}
+.goo-cursor{position:absolute;width:70px;height:70px;border-radius:50%;left:50%;top:50%;background:#ff7a9a;transform:translate(-50%,-50%);transition:transform .18s ease-out}
+.goo-hint{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-size:11px;color:#77777f;letter-spacing:.06em}
+@keyframes drift1{0%,100%{transform:translate(0,0)}50%{transform:translate(46px,30px)}}
+@keyframes drift2{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,-24px)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(-56px,26px)}}
+@keyframes drift4{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-28px)}}
+@keyframes drift5{0%,100%{transform:translate(0,0)}50%{transform:translate(-18px,34px)}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="kicker">LIBRARIES.DEV / GOOEY</div>
+  <h1>粘性果冻</h1>
+  <p class="sub">圆形彼此靠近时会像液体一样粘合、拉丝，文字始终 crisp，不被滤镜吃掉。</p>
+  <div class="stage"><svg width="0" height="0" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="11" result="blur"/><feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8" result="goo"/></filter></svg><div class="gooey"><div class="blob g1"></div><div class="blob g2"></div><div class="blob g3"></div><div class="blob g4"></div><div class="blob g5"></div><div class="goo-cursor" id="goo-cursor"></div></div>
+ <p class="goo-hint">移动指针，让它们粘在一起</p></div>
+</div>
+<div class="foot">灵感：Libraries.dev · 原创演示（MIT）</div>
+<script>(function(){var stage=document.querySelector('.gooey');var c=document.getElementById('goo-cursor');if(!stage||!c)return;stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect();c.style.left=(e.clientX-r.left)+'px';c.style.top=(e.clientY-r.top)+'px';});})();</script>
+</body>
+</html>

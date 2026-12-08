@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>粒子网络</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--accent:#c6ff4a;--bg:#08080c;--fg:#f4f4f2;}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+.cap{position:fixed;left:40px;bottom:32px;z-index:2;font:400 11px 'JetBrains Mono',monospace;color:rgba(255,255,255,.45);letter-spacing:.18em}
+h1{position:fixed;left:40px;top:34px;margin:0;z-index:2;font:600 20px 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#fff}
+
+</style></head><body><div class="stage"><canvas id="c"></canvas><h1>PARTICLE WEB</h1><div class="cap">鼠标移动 · 粒子会被推开</div></div><script>const c=document.getElementById('c'),x=c.getContext('2d');let w,h,dpr=Math.min(devicePixelRatio||1,2);function rs(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener('resize',rs);
+const ps=[...Array(130)].map(()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+1}));let mx=-999,my=-999;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+function f(){x.clearRect(0,0,w,h);for(const p of ps){const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<150&&d>0){p.vx+=dx/d*.22;p.vy+=dy/d*.22}p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;p.x=Math.max(0,Math.min(w,p.x));p.y=Math.max(0,Math.min(h,p.y))}
+for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){const a=ps[i],b=ps[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<140){x.strokeStyle=`rgba(120,200,255,${(1-d/140)*.55})`;x.lineWidth=.6;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+for(const p of ps){x.fillStyle='rgba(190,235,255,.9)';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}requestAnimationFrame(f)}f();</script></body></html>

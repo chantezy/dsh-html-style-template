@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>等离子色块</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--accent:#c6ff4a;--bg:#08080c;--fg:#f4f4f2;}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;animation:drift 14s ease-in-out infinite}
+.b1{width:46vw;height:46vw;background:#ff3d81;left:8%;top:12%}
+.b2{width:42vw;height:42vw;background:#2f7bff;right:8%;top:22%;animation-delay:-4s}
+.b3{width:36vw;height:36vw;background:#8b5cf6;left:34%;bottom:-8%;animation-delay:-8s}
+.b4{width:26vw;height:26vw;background:#00e5b0;right:26%;bottom:6%;animation-delay:-2s}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(8%,-6%) scale(1.12)}66%{transform:translate(-6%,7%) scale(.94)}}
+h1{position:relative;z-index:2;margin:0;font:700 clamp(54px,9vw,120px)/1 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:rgba(255,255,255,.92);text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.cap{position:absolute;z-index:2;bottom:30px;left:50%;transform:translateX(-50%);font:400 11px 'JetBrains Mono',monospace;color:rgba(255,255,255,.55);letter-spacing:.2em}
+
+</style></head><body><div class="stage"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><h1>PLASMA</h1><div class="cap">blurred color fields in motion</div></div><script></script></body></html>

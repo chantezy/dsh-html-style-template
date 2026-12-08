@@ -1,0 +1,40 @@
+{
+  "slug": "motion-glow-border",
+  "kind": "motion",
+  "name": "流光边框",
+  "tagline": "conic-gradient 旋转的发光卡片边框，hover 加速",
+  "scheme": "dark",
+  "mood": [
+    "科技感"
+  ],
+  "occasion": [
+    "产品发布",
+    "演示"
+  ],
+  "tone": [
+    "未来感"
+  ],
+  "formality": "low",
+  "density": "medium",
+  "styles": [
+    "Y2K",
+    "新浪潮"
+  ],
+  "best_for": "复用该动效做首屏或交互细节",
+  "avoid_for": "",
+  "entry": "index.html",
+  "captured": false,
+  "fromBookmark": true,
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": {
+    "name": "Border Beam",
+    "url": "https://beam.jakubantalik.com/"
+  },
+  "palette": [],
+  "fonts": []
+}

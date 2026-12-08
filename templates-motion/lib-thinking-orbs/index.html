@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>思考光球 · 原创动效演示</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+:root{--fg:#f3f1ec;--muted:#8e8e98;--line:rgba(255,255,255,.09)}
+body{background:#08080b;color:var(--fg);font-family:"Space Grotesk","Inter","PingFang SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;overflow:hidden}
+.bg-grid{position:fixed;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse at 50% 42%,#000 12%,transparent 74%);pointer-events:none}
+.wrap{position:relative;z-index:2;width:min(1120px,94vw);display:flex;flex-direction:column;align-items:center;text-align:center}
+.kicker{font-size:11px;letter-spacing:.32em;color:var(--muted);text-transform:uppercase}
+h1{margin:14px 0 0;font-size:clamp(36px,5.2vw,66px);line-height:1.05;font-weight:800;letter-spacing:-.02em}
+.sub{margin:12px 0 0;max-width:660px;color:var(--muted);font-size:14px;line-height:1.7}
+.stage{margin-top:clamp(26px,4.6vh,46px);width:min(980px,92vw);height:min(360px,42vh);position:relative;display:grid;place-items:center}
+.foot{position:fixed;left:0;right:0;bottom:18px;text-align:center;font-size:11px;color:#64646d;letter-spacing:.04em}
+.orb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 22px}
+.orb-cell{width:176px;height:86px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.025);display:grid;place-items:center;position:relative}
+.orb-cell span{position:absolute;left:10px;top:8px;font-size:9px;color:#5f5f6b;letter-spacing:.12em}
+.orb{position:relative;width:44px;height:44px;display:grid;place-items:center}
+.orb i{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,#b9a7ff 34%,#6b5cff 68%,#2f2a72);box-shadow:0 0 18px rgba(130,110,255,.55)}
+.o1 i:first-child{animation:breathe 2.2s ease-in-out infinite}
+.o1 i:last-child{display:none}
+.o2 i:first-child{width:20px;height:20px;animation:orbit 2.4s linear infinite}
+.o2 i:last-child{width:10px;height:10px;background:#ffd06b;animation:orbit 2.4s linear infinite reverse}
+.o2 i:nth-child(2){transform-origin:22px 22px}
+.o3 i:first-child{animation:pulse 1.5s ease-in-out infinite}
+.o3 i:last-child{width:38px;height:38px;opacity:.18;animation:ripple 1.5s ease-out infinite}
+.o4 i:first-child{animation:wobble 2.8s ease-in-out infinite}
+.o4 i:last-child{width:14px;height:14px;background:#8ef0d2;animation:wobble 2.8s ease-in-out infinite reverse}
+.o5 i:first-child{width:36px;height:36px;border-radius:42%;animation:squish 2s ease-in-out infinite}
+.o5 i:last-child{display:none}
+.o6 i:first-child{animation:merge1 2.6s ease-in-out infinite}
+.o6 i:last-child{width:22px;height:22px;background:#ff8fb8;animation:merge2 2.6s ease-in-out infinite}
+.o7 i:first-child{width:34px;height:34px;background:conic-gradient(#7ef0ff,#6b5cff,#ff8fb8,#7ef0ff);animation:spin2 3s linear infinite;filter:blur(.4px)}
+.o7 i:last-child{width:40px;height:2px;background:#dff8ff;border-radius:2px;animation:scan 2.2s ease-in-out infinite;box-shadow:0 0 12px #9fe9ff}
+.o8 i:first-child{animation:blink 2.4s ease-in-out infinite}
+.o8 i:last-child{width:20px;height:20px;background:#ffd06b;animation:blink 2.4s ease-in-out infinite reverse}
+.o9 i:first-child{background:radial-gradient(circle at 32% 28%,#fff,#ffb36b 36%,#ff5f9e 70%,#6b1d52);animation:breathe 1.9s ease-in-out infinite}
+.o9 i:last-child{width:8px;height:8px;background:#fff;animation:spark 1.9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.82);opacity:.75}50%{transform:scale(1.08);opacity:1}}
+@keyframes pulse{0%,100%{transform:scale(.9)}50%{transform:scale(1.16)}}
+@keyframes ripple{0%{transform:scale(.6);opacity:.4}100%{transform:scale(1.6);opacity:0}}
+@keyframes wobble{0%,100%{transform:translate(-6px,2px)}50%{transform:translate(6px,-3px) scale(1.08)}}
+@keyframes squish{0%,100%{transform:scale(1,.86)}50%{transform:scale(.86,1.04)}}
+@keyframes orbit{0%{transform:rotate(0) translateX(12px)}100%{transform:rotate(360deg) translateX(12px)}}
+@keyframes merge1{0%,100%{transform:translateX(-8px)}50%{transform:translateX(2px)}}
+@keyframes merge2{0%,100%{transform:translateX(10px)}50%{transform:translateX(0)}}
+@keyframes spin2{to{transform:rotate(360deg)}}
+@keyframes scan{0%,100%{transform:translateY(-12px)}50%{transform:translateY(12px)}}
+@keyframes blink{0%,44%,52%,100%{transform:scaleY(1)}48%{transform:scaleY(.15)}}
+@keyframes spark{0%,100%{transform:translate(12px,-12px);opacity:.2}50%{transform:translate(16px,-18px);opacity:1}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="wrap">
+  <div class="kicker">LIBRARIES.DEV / THINKING ORBS</div>
+  <h1>思考光球</h1>
+  <p class="sub">九个手调状态：呼吸、绕轨、聚合、扫描、眨眼……用于不同的 AI 思考阶段。</p>
+  <div class="stage"><div class="orb-grid"><div class="orb-cell"><div class="orb o1"><i></i><i></i></div><span>01</span></div><div class="orb-cell"><div class="orb o2"><i></i><i></i></div><span>02</span></div><div class="orb-cell"><div class="orb o3"><i></i><i></i></div><span>03</span></div><div class="orb-cell"><div class="orb o4"><i></i><i></i></div><span>04</span></div><div class="orb-cell"><div class="orb o5"><i></i><i></i></div><span>05</span></div><div class="orb-cell"><div class="orb o6"><i></i><i></i></div><span>06</span></div><div class="orb-cell"><div class="orb o7"><i></i><i></i></div><span>07</span></div><div class="orb-cell"><div class="orb o8"><i></i><i></i></div><span>08</span></div><div class="orb-cell"><div class="orb o9"><i></i><i></i></div><span>09</span></div></div></div>
+</div>
+<div class="foot">灵感：Libraries.dev · 原创演示（MIT）</div>
+<script></script>
+</body>
+</html>

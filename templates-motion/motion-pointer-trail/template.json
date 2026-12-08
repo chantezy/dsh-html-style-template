@@ -1,0 +1,40 @@
+{
+  "slug": "motion-pointer-trail",
+  "kind": "motion",
+  "name": "指针拖尾",
+  "tagline": "30 个 DOM 点缓动跟随，mix-blend-mode 自动反色",
+  "scheme": "dark",
+  "mood": [
+    "科技感"
+  ],
+  "occasion": [
+    "产品发布",
+    "演示"
+  ],
+  "tone": [
+    "未来感"
+  ],
+  "formality": "low",
+  "density": "medium",
+  "styles": [
+    "Y2K",
+    "孟菲斯"
+  ],
+  "best_for": "复用该动效做首屏或交互细节",
+  "avoid_for": "",
+  "entry": "index.html",
+  "captured": false,
+  "fromBookmark": true,
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": {
+    "name": "oil-motion",
+    "url": "https://github.com/oil-oil/oil-motion"
+  },
+  "palette": [],
+  "fonts": []
+}

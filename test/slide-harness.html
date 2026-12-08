@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>slide harness</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: #fff; }
+  iframe { display: block; width: 1920px; height: 1080px; border: 0; }
+</style>
+</head>
+<body>
+<iframe id="f"></iframe>
+<script src="../src/05-data.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search)
+  var slug = params.get('slug') || 'capsule'
+  var frame = document.getElementById('f')
+  frame.srcdoc = TEMPLATE_HTML[slug] || ''
+
+  function doc() { return frame.contentDocument }
+  function win() { return frame.contentWindow }
+
+  function slides() {
+    var d = doc()
+    if (!d) return []
+    return Array.prototype.filter.call(d.querySelectorAll('.slide'), function (s) {
+      if (s.parentElement && s.parentElement.closest('.slide')) return false
+      if (s.closest('.mini-slide') || s.closest('.overview')) return false
+      return true
+    })
+  }
+
+  function current() {
+    var d = doc()
+    if (!d) return 0
+    var stage = d.querySelector('deck-stage')
+    if (stage && typeof stage.index === 'number') return stage.index
+    var list = slides()
+    for (var i = 0; i < list.length; i++) if (list[i].classList.contains('active') || list[i].classList.contains('on')) return i
+    return 0
+  }
+
+  function press(key) {
+    var w = win(), d = doc()
+    if (!w || !d) return
+    var target = d.activeElement || d.body || d
+    target.dispatchEvent(new w.KeyboardEvent('keydown', { key: key, code: key, bubbles: true, cancelable: true }))
+  }
+
+  window.__go = function (i) {
+    var d = doc()
+    if (!d) return false
+    var stage = d.querySelector('deck-stage')
+    if (stage && typeof stage.goTo === 'function') { stage.goTo(i); return true }
+    var cur = current()
+    var delta = i - cur
+    var key = delta >= 0 ? 'ArrowRight' : 'ArrowLeft'
+    for (var n = 0; n < Math.abs(delta); n++) press(key)
+    return true
+  }
+  window.__current = current
+  window.__count = function () {
+    var d = doc()
+    if (!d) return 0
+    var stage = d.querySelector('deck-stage')
+    if (stage && typeof stage.length === 'number') return stage.length
+    return slides().length
+  }
+
+  frame.addEventListener('load', function () {
+    setTimeout(function () {
+      try {
+        var d = doc()
+        if (d && d.fonts && d.fonts.ready) {
+          d.fonts.ready.then(function () { setTimeout(function () { window.__ready = true }, 700) })
+        } else {
+          window.__ready = true
+        }
+      } catch (e) { window.__ready = true }
+    }, 500)
+  })
+})()
+</script>
+</body>
+</html>

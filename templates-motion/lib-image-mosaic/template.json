@@ -1,0 +1,38 @@
+{
+  "slug": "lib-image-mosaic",
+  "name": "图像生成",
+  "tagline": "像素马赛克溶解成画面",
+  "kind": "motion",
+  "scheme": "light",
+  "mood": [
+    "实验",
+    "未来感"
+  ],
+  "occasion": [
+    "组件演示"
+  ],
+  "tone": [
+    "视觉化"
+  ],
+  "formality": "low",
+  "density": "medium",
+  "styles": [
+    "达达",
+    "新浪潮"
+  ],
+  "best_for": "展示单个交互动效",
+  "avoid_for": "长文本内容",
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "Libraries.dev",
+      "url": "https://libraries.dev/image.html"
+    }
+  ],
+  "entry": "index.html"
+}

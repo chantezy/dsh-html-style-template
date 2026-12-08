@@ -1,0 +1,32 @@
+{
+  "slug": "motion-shader-waves",
+  "name": "着色器波浪",
+  "tagline": "几层半透明波形叠在一起，像液态金属在缓慢流动。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "液态",
+    "冷静"
+  ],
+  "styles": [
+    "Y2K",
+    "装饰艺术"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "scrolltide shaders",
+      "url": "https://scrolltide.co/shaders"
+    },
+    {
+      "name": "3D Chladni",
+      "url": "https://nolangz.github.io/3D-Chladni/"
+    }
+  ],
+  "entry": "index.html"
+}

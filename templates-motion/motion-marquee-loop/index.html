@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marquee — 无限跑马灯</title>
+<style>
+html,body{margin:0;height:100%}
+body{background:#0b0b0f;color:#fff;font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC",sans-serif;display:flex;flex-direction:column;justify-content:center;gap:26px;overflow:hidden}
+.row{display:flex;overflow:hidden;white-space:nowrap;border-block:1px solid #202028;padding:16px 0}
+.track{display:flex;gap:38px;pr:0;padding-right:38px;animation:m 22s linear infinite;will-change:transform}
+.row:nth-child(2) .track{animation-direction:reverse;animation-duration:28s}
+.row:hover .track{animation-play-state:paused}
+.item{font-size:clamp(28px,5vw,64px);font-weight:650;letter-spacing:-.03em;display:flex;align-items:center;gap:38px}
+.item b{font-size:.42em;font-weight:500;color:#6ee7ff;letter-spacing:.18em}
+.item em{font-style:normal;color:#3a3a46}
+@keyframes m{to{transform:translateX(-50%)}}
+.cap{position:fixed;left:6vw;bottom:6vh;color:#77778a;font-size:12px;letter-spacing:.12em}
+</style></head><body>
+<div class="row"><div class="track" id="a"></div></div>
+<div class="row"><div class="track" id="b"></div></div>
+<p class="cap">MOTION / MARQUEE — hover 暂停 · 双向循环</p>
+<script>
+const words=[['AI Native','01'],['Design System','02'],['Motion','03'],['Open Source','04'],['独立创作者','05'],['Shipped','06']];
+function fill(el){let html='';for(let k=0;k<2;k++)for(const [w,n] of words)html+=`<span class="item">${w}<em>✳</em><b>${n}</b></span>`;el.innerHTML=html}
+fill(document.getElementById('a'));fill(document.getElementById('b'));
+</script></body></html>

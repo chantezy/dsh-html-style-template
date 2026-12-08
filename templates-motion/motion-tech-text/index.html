@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>科技字体</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#c6ff4a;--bg:#0b0b0d;--fg:#f4f4f2;}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center}
+.stage{width:100%;height:100%;display:grid;place-items:center;position:relative;padding:40px}
+.kicker{font:500 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;opacity:.55}
+
+.ttech{text-align:center;user-select:none}
+.ttech .kicker{margin-bottom:26px}
+.ttech h1{margin:0;font:700 clamp(54px,8vw,108px)/0.95 'Space Grotesk',sans-serif;letter-spacing:-.06em;display:flex;gap:2px;justify-content:center}
+.ttech h1 span{color:transparent;-webkit-text-stroke:1.4px rgba(255,255,255,.72);transition:color .18s, -webkit-text-stroke-color .18s, transform .18s;position:relative}
+.ttech h1 span.on{color:#fff;-webkit-text-stroke-color:transparent;transform:translateY(-6px)}
+.ttech .sub{margin-top:28px;font:400 13px/1.6 'JetBrains Mono',monospace;color:rgba(255,255,255,.45)}
+.ttech .hint{position:absolute;bottom:28px;left:40px;font:400 11px 'JetBrains Mono',monospace;color:rgba(255,255,255,.35)}
+
+</style></head><body><div class="stage"><div class="ttech"><div class="kicker">React Bits / Vue Bits · Tech Text</div><h1 id="word"></h1><div class="sub">move your cursor across the wordmark</div></div><div class="hint">TECH / TEXT — 01</div></div><script>const word=document.getElementById('word');const text='TECH TEXT'.split('');
+word.innerHTML=text.map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('');
+const spans=[...word.children];let mx=-999,my=-999;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+spans[0]&&spans[0].classList.add('on');function tick(t){spans.forEach(s=>{const r=s.getBoundingClientRect();const d=Math.hypot(mx-(r.left+r.width/2),my-(r.top+r.height/2));s.classList.toggle('on',d<130)});
+if(mx<-500){const i=Math.floor(t/260)%(spans.length+4);spans.forEach((s,k)=>s.classList.toggle('on',k===i-2||k===i-1))}requestAnimationFrame(tick)}requestAnimationFrame(tick);</script></body></html>

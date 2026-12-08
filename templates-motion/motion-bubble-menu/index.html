@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>气泡菜单</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>:root{--accent:#c6ff4a;--bg:#08080c;--fg:#f4f4f2;}*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.bubbles{display:flex;gap:18px;align-items:flex-end}
+.b{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font:600 20px 'Space Grotesk',sans-serif;color:#0b0b0d;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.4,1),box-shadow .35s;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.b:hover{transform:translateY(-26px) scale(1.12)}
+.b:nth-child(1){background:#ffd166}.b:nth-child(2){background:#8bd3dd}.b:nth-child(3){background:#c77dff}.b:nth-child(4){background:#7bd389}.b:nth-child(5){background:#ff8a5c}
+h1{position:absolute;top:34px;left:40px;margin:0;font:500 19px 'Space Grotesk',sans-serif;color:#fff}
+.cap{position:absolute;bottom:32px;left:40px;font:400 11px 'JetBrains Mono',monospace;color:rgba(255,255,255,.42);letter-spacing:.16em}
+
+</style></head><body><div class="stage"><h1>BUBBLE MENU</h1><div class="bubbles"><div class="b">✦</div><div class="b">◎</div><div class="b">✳</div><div class="b">◇</div><div class="b">↗</div></div><div class="cap">hover a bubble</div></div><script></script></body></html>

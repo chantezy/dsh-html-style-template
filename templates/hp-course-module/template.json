@@ -1,0 +1,48 @@
+{
+  "slug": "hp-course-module",
+  "name": "Course Notes",
+  "tagline": "课程讲义风：米色纸张、双栏排版、要点框。",
+  "mood": [
+    "academic",
+    "warm",
+    "structured"
+  ],
+  "occasion": [
+    "course",
+    "workshop",
+    "training"
+  ],
+  "tone": [],
+  "formality": "medium",
+  "density": "high",
+  "scheme": "light",
+  "best_for": "课程/培训/工作坊讲义",
+  "avoid_for": "营销路演",
+  "slide_count": 8,
+  "navigation": "inline runtime.js（方向键 / 空格翻页）",
+  "palette": {
+    "c1": "#fbfaf6",
+    "c2": "#f4f1e8",
+    "c3": "#ffffff",
+    "c4": "#f6f3ea",
+    "c5": "#2a2418",
+    "c6": "#5a5140",
+    "c7": "#8a7f68",
+    "c8": "#2d7d6e"
+  },
+  "typography": {
+    "display": "Inter",
+    "body": "Playfair Display"
+  },
+  "styles": [
+    "中世纪现代",
+    "瑞士国际主义"
+  ],
+  "source": {
+    "name": "html-ppt-skill",
+    "url": "https://github.com/lewislulu/html-ppt-skill",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 lewis <sudolewis@gmail.com>"
+  },
+  "addedAt": "2026-12-08T05:38:11.347562+00:00"
+}

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>故障文字</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#c6ff4a;--bg:#0b0b0d;--fg:#f4f4f2;}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center}
+.stage{width:100%;height:100%;display:grid;place-items:center;position:relative;padding:40px}
+.kicker{font:500 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;opacity:.55}
+
+.glitch-wrap{position:relative;text-align:center}
+.glitch-wrap .kicker{color:#ff5ad1;margin-bottom:32px}
+.glitch{position:relative;display:inline-block;font:800 clamp(70px,11vw,150px)/0.9 'Space Grotesk',sans-serif;letter-spacing:-.05em;color:#fff}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;clip-path:inset(0 0 0 0)}
+.glitch::before{color:#00f0ff;transform:translate(-4px,2px);animation:g1 2.4s steps(2,end) infinite}
+.glitch::after{color:#ff2d75;transform:translate(4px,-2px);animation:g2 1.9s steps(2,end) infinite}
+@keyframes g1{0%,88%,100%{clip-path:inset(0 0 0 0)}90%{clip-path:inset(18% 0 52% 0)}94%{clip-path:inset(62% 0 12% 0)}}
+@keyframes g2{0%,86%,100%{clip-path:inset(0 0 0 0)}88%{clip-path:inset(38% 0 30% 0)}92%{clip-path:inset(8% 0 74% 0)}}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 2px,rgba(255,255,255,.045) 2px 3px);pointer-events:none;mix-blend-mode:screen}
+
+</style></head><body><div class="stage"><div class="glitch-wrap"><div class="kicker">SIGNAL LOST</div><div class="glitch" data-text="GLITCH">GLITCH</div></div><div class="scan"></div></div><script></script></body></html>

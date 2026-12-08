@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# dependencies
+node_modules/
+
+# local trash / generated test output
+.trash/
+test/out/
+*.log
+
+# personal bookmark sync state (keep the folder + README, not your browsing data)
+bookmarks/state.json

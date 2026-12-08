@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>gallery harness</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f4f4f1; }
+  #root { height: 100vh; }
+  #root > .ss-panel { height: 100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="/test/vendor/react.js"></script>
+<script src="/test/vendor/react-dom.js"></script>
+<script>
+  window.__ModuleLoader__ = { load: function (def) { window.__HST_DEF = def } }
+</script>
+<script src="/client.js"></script>
+<script>
+(function () {
+  window.__HST_INPUT__ = {
+    sessionId: 'test-session',
+    actions: {
+      setDraft: function (text) {
+        window.__HST_DRAFT__ = text
+        try { document.body.setAttribute('data-hst-draft', text) } catch (e) {}
+      },
+      focus: function () {}
+    }
+  }
+  var registered = {}
+  var mod = window.__HST_DEF.factory(function (name) {
+    if (name === 'react') return React
+    throw new Error('unexpected require: ' + name)
+  })
+  var convStub = {
+    send: function (text) {
+      window.__HST_LAST_PROMPT__ = text
+      try { document.body.setAttribute('data-hst-prompt', text) } catch (e) {}
+      return Promise.resolve({ ok: true })
+    }
+  }
+  var ctx = {
+    effect: function (fn) { return fn() },
+    slots: {
+      inject: function (name, fn) { return fn() },
+      register: function (defn, comp) {
+        registered[defn.name] = comp
+        return function () { delete registered[defn.name] }
+      }
+    },
+    sessions: {
+      list: {
+        getSnapshot: function () {
+          return { ids: ['test-session'], byId: { 'test-session': { updatedAt: Date.now(), running: true } } }
+        }
+      },
+      scope: function (id) {
+        return {
+          get: function (name) { return name === 'conversation' ? convStub : undefined }
+        }
+      },
+      using: function (target, options, fn) {
+        return fn({ binding: { ctx: { get: function (name) { return name === 'conversation' ? convStub : undefined } } } })
+      }
+    }
+  }
+  mod.apply(ctx)
+  var Panel = registered.main
+  if (!Panel) throw new Error('panel not registered')
+  ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(Panel))
+  var params = new URLSearchParams(location.search)
+  if (params.get('probe')) {
+    setTimeout(function () {
+      var frame = document.querySelector('.hg-scale iframe')
+      var scale = document.querySelector('.hg-scale')
+      var info = { iframe: null, scale: null }
+      if (frame) {
+        var r = frame.getBoundingClientRect()
+        info.iframe = { x: r.x, y: r.y, w: r.width, h: r.height, srcDocLen: (frame.getAttribute('srcdoc') || '').length, cs: getComputedStyle(frame).cssText }
+      }
+      if (scale) { var r2 = scale.getBoundingClientRect(); info.scale = { x: r2.x, y: r2.y, w: r2.width, h: r2.height } }
+      document.title = 'PROBE ' + JSON.stringify(info)
+    }, 2500)
+  }
+  var filter = params.get('filter')
+  if (filter) {
+    var ftries = 0
+    var ftimer = setInterval(function () {
+      ftries++
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.hg-filter'))
+      var want = filter === 'landing' ? '落地页' : filter === 'deck' ? '幻灯片' : filter === 'motion' ? '动效' : filter
+      for (var i = 0; i < chips.length; i++) {
+        if ((chips[i].textContent || '').trim() === want) { chips[i].click(); clearInterval(ftimer); return }
+      }
+      if (ftries > 60) clearInterval(ftimer)
+    }, 120)
+  }
+  if (params.get('navtest')) {
+    setTimeout(function () {
+      var btn = document.querySelector('.hg-navbtn.next')
+      var frame = document.querySelector('.hg-scale iframe')
+      function counter() {
+        try {
+          var doc2 = frame.contentDocument
+          var act = doc2.querySelector('.slide.active, [data-deck-active]')
+          if (act) return 'active=' + (act.getAttribute('data-slide') || Array.prototype.indexOf.call(doc2.querySelectorAll('.slide, deck-stage > *'), act))
+          var cur = doc2.querySelector('deck-stage') && doc2.querySelector('deck-stage').shadowRoot && doc2.querySelector('deck-stage').shadowRoot.querySelector('.current')
+          return cur ? 'cur=' + cur.textContent : 'none'
+        } catch (e) { return 'err' }
+      }
+      var before = counter()
+      if (btn) btn.click()
+      setTimeout(function () {
+        var mid = counter()
+        var back = document.querySelector('.hg-navbtn.prev')
+        if (back) back.click()
+        setTimeout(function () {
+          document.title = 'NAVTEST ' + before + ' | btn:' + mid + ' | back:' + counter()
+        }, 500)
+      }, 700)
+    }, 4200)
+  }
+  var mode = params.get('mode')
+  if (mode) {
+    var tries = 0
+    var timer = setInterval(function () {
+      tries++
+      var want = params.get('slug')
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.hg-card'))
+      var card = null
+      if (want) {
+        for (var i = 0; i < cards.length; i++) {
+          var img = cards[i].querySelector('img')
+          if (img && (img.getAttribute('src') || '').indexOf('/' + want + '.webp') >= 0) { card = cards[i]; break }
+        }
+      }
+      if (!card) card = cards[0]
+      if (card) {
+        if (mode === 'preview') { card.click(); clearInterval(timer) }
+        if (mode === 'compose') {
+          var btn = card.querySelector('.hg-remix')
+          if (btn) { btn.click(); clearInterval(timer) }
+        }
+      }
+      if (tries > 80) clearInterval(timer)
+    }, 120)
+  }
+  if (params.get('ai')) {
+    setTimeout(function () {
+      var tabs = document.querySelectorAll('.hg-mode')
+      if (tabs && tabs[1]) tabs[1].click()
+    }, 1500)
+  }
+  if (params.get('sendai')) {
+    setTimeout(function () {
+      var btn = document.querySelector('.hg-actions .hg-btn.primary')
+      if (btn) btn.click()
+      setTimeout(function () {
+        var done = document.querySelector('.hg-ai-done')
+        var err = document.querySelector('.hg-error')
+        document.title = 'SENDAI ' + (done ? 'done' : 'nodone') + ' prompt=' + ((window.__HST_LAST_PROMPT__ || '').length) + (err ? ' err=' + err.textContent : '')
+      }, 900)
+    }, 2400)
+  }
+})()
+</script>
+</body>
+</html>

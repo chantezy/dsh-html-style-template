@@ -1,0 +1,6 @@
+# html-style-template 的 bundle patch 层。
+#
+# `name` 必须与安装的包名一致，否则 loader 只 warn 然后跳过这一行。
+- insert:
+    - id: html-style-template
+      name: html-style-template

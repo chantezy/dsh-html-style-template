@@ -1,0 +1,30 @@
+{
+  "slug": "uisual-line",
+  "name": "Uisual Line",
+  "tagline": "线条分割的极简落地页",
+  "kind": "landing",
+  "scheme": "light",
+  "mood": "线条、克制、排版",
+  "occasion": [
+    "个人项目",
+    "作品集"
+  ],
+  "tone": [
+    "linear",
+    "editorial"
+  ],
+  "formality": "low",
+  "density": "spacious",
+  "best_for": "需要干净、快速上线的产品/作品展示页",
+  "avoid_for": "信息密度极高或多图库的页面",
+  "source": {
+    "name": "Uisual Freebies",
+    "url": "https://github.com/uisual/freebies",
+    "license": "MIT",
+    "copyright": "Copyright (c) Uisual"
+  },
+  "entry": "index.html",
+  "styles": [
+    "新浪潮"
+  ]
+}

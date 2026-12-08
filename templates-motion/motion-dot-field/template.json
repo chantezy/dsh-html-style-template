@@ -1,0 +1,37 @@
+{
+  "slug": "motion-dot-field",
+  "kind": "motion",
+  "entry": "index.html",
+  "name": "点阵互动",
+  "tagline": "网格点阵随光标起伏，形成波纹。",
+  "scheme": "light",
+  "mood": [
+    "motion",
+    "effect",
+    "interactive"
+  ],
+  "occasion": [
+    "hero background",
+    "section divider",
+    "interaction demo"
+  ],
+  "tone": [
+    "modern"
+  ],
+  "formality": "low",
+  "density": "medium",
+  "best_for": "首屏氛围、背景与交互演示",
+  "avoid_for": "大段正文",
+  "styles": [
+    "瑞士国际主义",
+    "工业"
+  ],
+  "inspiredBy": "https://reactbits.dev/ + https://vue-bits.dev/ (Backgrounds / Animations / Components)",
+  "source": {
+    "name": "HTML style template",
+    "url": "",
+    "license": "MIT",
+    "copyright": "原创实现（MIT）"
+  },
+  "addedAt": "2026-12-08T05:56:59.746630+00:00"
+}

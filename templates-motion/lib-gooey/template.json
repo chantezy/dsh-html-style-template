@@ -1,0 +1,38 @@
+{
+  "slug": "lib-gooey",
+  "name": "粘性果冻",
+  "tagline": "触碰即融合的液态 UI 圆角",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "实验",
+    "未来感"
+  ],
+  "occasion": [
+    "组件演示"
+  ],
+  "tone": [
+    "视觉化"
+  ],
+  "formality": "low",
+  "density": "medium",
+  "styles": [
+    "孟菲斯",
+    "中世纪现代"
+  ],
+  "best_for": "展示单个交互动效",
+  "avoid_for": "长文本内容",
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "Libraries.dev",
+      "url": "https://libraries.dev/gooey.html"
+    }
+  ],
+  "entry": "index.html"
+}

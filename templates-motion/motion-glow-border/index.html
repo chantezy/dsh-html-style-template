@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glow Border — 流光边框</title>
+<style>
+:root{--bg:#08080d;--fg:#f4f4f0}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:radial-gradient(60% 70% at 50% 0%,#151528 0%,var(--bg) 60%);color:var(--fg);font-family:ui-sans-serif,system-ui,-apple-system,"PingFang SC",sans-serif;display:grid;place-items:center}
+.stage{width:min(1100px,92vw);display:grid;gap:48px;text-align:center}
+h1{font-size:clamp(34px,6vw,76px);line-height:.98;letter-spacing:-.04em;margin:0;font-weight:650}
+p{color:#9a9aa8;margin:0;font-size:15px}
+.card{position:relative;margin:0 auto;width:min(460px,80vw);aspect-ratio:1.6;border-radius:24px;background:#0d0d15;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:-120%;z-index:-2;background:conic-gradient(from 0deg,transparent 0 55%,#6ee7ff 65%,#a78bfa 75%,#ff7ab6 85%,transparent 95%);animation:spin 6s linear infinite}
+.card::after{content:"";position:absolute;inset:2px;border-radius:22px;background:#0d0d15;z-index:-1}
+.card:hover::before{animation-duration:2.2s}
+.inner{padding:28px}
+.k{font:600 11px/1 ui-monospace,monospace;letter-spacing:.3em;color:#6ee7ff;text-transform:uppercase}
+.t{font-size:26px;margin:12px 0 8px;letter-spacing:-.02em}
+.s{font-size:13px;color:#8888a0;line-height:1.6}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hint{font-size:12px;color:#55556a}
+</style></head><body><main class="stage">
+<p class="hint">MOTION / GLOW BORDER</p>
+<h1>让边界<br>自己发光</h1>
+<div class="card"><div class="inner"><div class="k">AI Native</div><div class="t">流光边框卡片</div><div class="s">conic-gradient 旋转 + 双层遮罩，纯 CSS，hover 加速。</div></div></div>
+<p class="hint">灵感：Border Beam / Apple Intelligence Glow</p>
+</main></body></html>

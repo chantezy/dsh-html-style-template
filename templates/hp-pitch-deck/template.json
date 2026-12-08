@@ -1,0 +1,48 @@
+{
+  "slug": "hp-pitch-deck",
+  "name": "Lumen Pitch",
+  "tagline": "白底紫渐变、现代 SaaS 路演风格，适合融资与产品介绍。",
+  "mood": [
+    "clean",
+    "confident",
+    "editorial"
+  ],
+  "occasion": [
+    "seed round",
+    "sales pitch",
+    "startup demo"
+  ],
+  "tone": [],
+  "formality": "medium",
+  "density": "medium",
+  "scheme": "light",
+  "best_for": "融资路演、B2B 产品介绍",
+  "avoid_for": "文艺/手作主题",
+  "slide_count": 11,
+  "navigation": "inline runtime.js（方向键 / 空格翻页）",
+  "palette": {
+    "c1": "#ffffff",
+    "c2": "#f6f7fb",
+    "c3": "#f2f4fa",
+    "c4": "#0d1130",
+    "c5": "#4a5070",
+    "c6": "#8a90ad",
+    "c7": "#3b5bff",
+    "c8": "#7a46ff"
+  },
+  "typography": {
+    "display": "Inter",
+    "body": "Playfair Display"
+  },
+  "styles": [
+    "瑞士国际主义",
+    "Y2K"
+  ],
+  "source": {
+    "name": "html-ppt-skill",
+    "url": "https://github.com/lewislulu/html-ppt-skill",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 lewis <sudolewis@gmail.com>"
+  },
+  "addedAt": "2026-12-08T05:38:11.340877+00:00"
+}

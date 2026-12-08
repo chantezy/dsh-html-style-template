@@ -1,0 +1,43 @@
+{
+  "name": "html-style-template",
+  "version": "0.18.8",
+  "private": true,
+  "type": "module",
+  "description": "网页模板画廊：幻灯片/落地页/动效，按加入时间倒序，含极简/杂志/复古/大胆/科技标签，点做同款填 AI 提示词生成单文件 HTML",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg",
+    "./assets/*": "./assets/*",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "client.js",
+    "icon.svg",
+    "assets",
+    "locale",
+    "THIRD_PARTY_NOTICES.md",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    },
+    "meta": {
+      "title": "HTML style template",
+      "description": "网页模板画廊：幻灯片/落地页/动效，按加入时间倒序，含极简/杂志/复古/大胆/科技标签，点做同款填 AI 提示词生成单文件 HTML"
+    }
+  }
+}

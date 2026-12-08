@@ -1,0 +1,52 @@
+{
+  "slug": "orig-swiss",
+  "name": "秩序与自由",
+  "tagline": "12 列网格、极粗标题与单点红色强调的编辑式幻灯片。",
+  "mood": [
+    "editorial",
+    "structured",
+    "bold"
+  ],
+  "occasion": [
+    "品牌提案",
+    "设计评审",
+    "课程分享",
+    "年度总结"
+  ],
+  "tone": [
+    "rational",
+    "confident",
+    "minimal"
+  ],
+  "formality": "medium",
+  "density": "medium",
+  "scheme": "light",
+  "best_for": "需要克制、专业、编辑感的汇报与提案",
+  "avoid_for": "需要活泼插画或强娱乐性的场景",
+  "styles": [
+    "瑞士国际主义",
+    "新浪潮"
+  ],
+  "slide_count": 8,
+  "navigation": "keyboard / wheel / dots",
+  "palette": {
+    "paper": "#f2f0ea",
+    "ink": "#111110",
+    "red": "#e5322b",
+    "muted": "#6f6d66",
+    "line": "#cfccc3"
+  },
+  "typography": {
+    "display": "Inter Tight",
+    "body": "Noto Sans SC",
+    "mono": "Space Grotesk"
+  },
+  "source": {
+    "name": "HTML style template",
+    "url": "",
+    "license": "MIT",
+    "copyright": "原创实现（MIT）",
+    "original": true
+  },
+  "addedAt": "2026-12-08T06:05:59.705116+00:00"
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轮播文字</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#c6ff4a;--bg:#0b0b0d;--fg:#f4f4f2;}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--fg);font-family:'Space Grotesk',system-ui,sans-serif;display:grid;place-items:center}
+.stage{width:100%;height:100%;display:grid;place-items:center;position:relative;padding:40px}
+.kicker{font:500 11px/1.2 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;opacity:.55}
+
+.rot{display:flex;align-items:center;gap:22px;font:600 clamp(40px,6vw,76px)/1 'Space Grotesk',sans-serif;letter-spacing:-.05em}
+.rot .lead{color:rgba(255,255,255,.5)}
+.rot .box{height:1.1em;overflow:hidden;position:relative;min-width:6.5em}
+.rot .list{display:flex;flex-direction:column;transition:transform .65s cubic-bezier(.7,0,.2,1)}
+.rot .list span{height:1.1em;line-height:1.1;color:#c6ff4a}
+.rot .kicker{position:absolute;bottom:34px;font:400 11px 'JetBrains Mono',monospace;color:rgba(255,255,255,.4);letter-spacing:.2em}
+
+</style></head><body><div class="stage"><div class="kicker">ROTATING TEXT</div><div class="rot"><span class="lead">WE MAKE</span><span class="box"><span class="list" id="list"><span>DESIGN</span><span>CODE</span><span>MOTION</span><span>TYPE</span></span></span></div></div><script>const list=document.getElementById('list');let i=0;setInterval(()=>{i=(i+1)%4;list.style.transform=`translateY(-${i*1.1}em)`},1600);</script></body></html>

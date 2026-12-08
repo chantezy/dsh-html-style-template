@@ -1,0 +1,28 @@
+{
+  "slug": "motion-view-transition",
+  "name": "视图过渡",
+  "tagline": "点开卡片时，它从原位平滑长大，而不是突然出现。",
+  "kind": "motion",
+  "scheme": "dark",
+  "mood": [
+    "理性",
+    "精致"
+  ],
+  "styles": [
+    "瑞士国际主义",
+    "中世纪现代"
+  ],
+  "source": {
+    "name": "HTML style template 原创演示",
+    "url": "",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 HTML style template"
+  },
+  "inspiredBy": [
+    {
+      "name": "Transitions.dev",
+      "url": "https://transitions.dev/"
+    }
+  ],
+  "entry": "index.html"
+}
