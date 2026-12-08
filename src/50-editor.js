@@ -84,12 +84,6 @@
       var palette = (t.palette || []).map(function (c) { return (c.name || '') + ' ' + (c.hex || '') }).join('，') || '—'
       var fonts = t.fonts ? JSON.stringify(t.fonts) : '—'
       var lines = [
-        '我的主题：',
-        '（在这里写你的主题，例如：新品发布会 / 年度总结 / 项目路演）',
-        '',
-        '我的需求 / 资料：',
-        '（在这里写具体内容。可以用 ## 小标题分节、用 - 写列表，也可以直接粘贴整篇文档）',
-        '',
         '请用 HTML 模板「' + t.name + '」的设计系统，帮我生成一个' + kindLabel + '。',
         '',
         '模板文件（请先读取）：' + tplPath,
@@ -111,6 +105,12 @@
       lines.push('3. 输出完整单文件 HTML：CSS 内联，不引用本地文件；Google Fonts 外链可以保留。')
       lines.push('4. 保存到当前工作区的 `HTML style template/generated/' + t.slug + '-<主题>.html`（目录不存在就创建），并在回复里给出这个文件路径。')
       lines.push('5. 不要反问，直接生成。')
+      lines.push('')
+      lines.push('我的主题：')
+      lines.push('（在这里写你的主题，例如：新品发布会 / 年度总结 / 项目路演）')
+      lines.push('')
+      lines.push('我的需求 / 资料：')
+      lines.push('（在这里写具体内容。可以用 ## 小标题分节、用 - 写列表，也可以直接粘贴整篇文档）')
       return lines.join('\n')
     }
 
